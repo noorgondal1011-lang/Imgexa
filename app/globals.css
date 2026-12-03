@@ -1712,3 +1712,11 @@ h4::before,
 .seo-content-card a {
   text-decoration: none !important;
 }
+
+/* Imgexa tool pages */
+.tool-page {
+  min-height: 80vh;
+  padding: 65px 20px;
+  background: #f8f9ff;
+  color: #17172b;
+}

@@ -73,6 +73,14 @@ const faqs = [
   ["Can I edit many images at once?", "Yes. You can compress, resize or convert multiple images together and download them as a ZIP."],
 ];
 
+const toolRoutes: Record<string, string> = {
+  "Convert PNG to JPG": "/tools/png-to-jpg",
+  "Image Compressor": "/tools/image-compressor",
+  "Image Resizer": "/tools/image-resizer",
+  "Background Remover": "/tools/background-remover",
+  "JPG to PNG": "/tools/jpg-to-png",
+};
+
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [compare, setCompare] = useState(50);
@@ -140,11 +148,11 @@ export default function Home() {
             <div className="nav-dropdown">
               <a href="#tools">Image Tools <span>⌄</span></a>
               <div className="dropdown-menu">
-                <a href="#tools">⇄　PNG to JPG</a>
-                <a href="#tools">⇄　JPG to PNG</a>
-                <a href="#tools">⇩　Image Compressor</a>
-                <a href="#tools">↗　Image Resizer</a>
-                <a href="#tools">♙　Background Remover</a>
+                <a href={toolRoutes["Convert PNG to JPG"]}>⇄　PNG to JPG</a>
+                <a href={toolRoutes["JPG to PNG"]}>⇄　JPG to PNG</a>
+                <a href={toolRoutes["Image Compressor"]}>⇩　Image Compressor</a>
+                <a href={toolRoutes["Image Resizer"]}>↗　Image Resizer</a>
+                <a href={toolRoutes["Background Remover"]}>♙　Background Remover</a>
               </div>
             </div>
             <a href="#contact">Contact</a>
@@ -237,7 +245,9 @@ export default function Home() {
                 <div className="tool-icon">{icon}</div>
                 <h3>{title}</h3>
                 <p>{description}</p>
-                <a href="#tools">Try tool <span>→</span></a>
+                <a href={toolRoutes[title] ?? "#tools"}>
+                  Try tool <span>→</span>
+                </a>
               </article>
             ))}
           </div>
@@ -516,11 +526,11 @@ export default function Home() {
 
           <div>
             <h3>Tools</h3>
-            <a href="#tools">Convert PNG to JPG</a>
-            <a href="#tools">Image Compressor</a>
-            <a href="#tools">Image Resizer</a>
-            <a href="#tools">Background Remover</a>
-            <a href="#tools">JPG to PNG</a>
+            <a href={toolRoutes["Convert PNG to JPG"]}>Convert PNG to JPG</a>
+            <a href={toolRoutes["Image Compressor"]}>Image Compressor</a>
+            <a href={toolRoutes["Image Resizer"]}>Image Resizer</a>
+            <a href={toolRoutes["Background Remover"]}>Background Remover</a>
+            <a href={toolRoutes["JPG to PNG"]}>JPG to PNG</a>
           </div>
 
           <div>
