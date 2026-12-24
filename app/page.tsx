@@ -2,6 +2,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter";
+import { toolRoutes } from "../components/toolRoutes";
 
 const slides = [
   {
@@ -34,6 +37,8 @@ const tools = [
   ["♙", "Background Remover", "Remove background from image online and download a transparent PNG."],
   ["⇄", "JPG to PNG", "Convert JPG to PNG online free and keep transparency ready for design work."],
   ["◎", "Convert to WebP", "Convert images to WebP online for faster websites and better SEO scores."],
+  ["↻", "Rotate and Flip", "Rotate or mirror an image in a tap."],
+  ["◐", "Black and White", "Turn colour photos into black and white."],
 ];
 
 const features = [
@@ -73,18 +78,9 @@ const faqs = [
   ["Can I edit many images at once?", "Yes. You can compress, resize or convert multiple images together and download them as a ZIP."],
 ];
 
-const toolRoutes: Record<string, string> = {
-  "Convert PNG to JPG": "/tools/png-to-jpg",
-  "Image Compressor": "/tools/image-compressor",
-  "Image Resizer": "/tools/image-resizer",
-  "Background Remover": "/tools/background-remover",
-  "JPG to PNG": "/tools/jpg-to-png",
-};
-
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [compare, setCompare] = useState(50);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const revealItems = document.querySelectorAll<HTMLElement>(
@@ -120,50 +116,7 @@ export default function Home() {
   return (
     <main>
       {/* NAVBAR */}
-      <header className="site-header">
-        <div className="header-wave" />
-        <div className="container navbar">
-          <a href="#" className="brand">
-            <span className="brand-mark">
-              <span className="brand-pill" />
-              <i className="dot dot-one" />
-              <i className="dot dot-two" />
-              <i className="dot dot-three" />
-              <i className="dot dot-four" />
-            </span>
-            <span className="brand-name">img<em>exa</em></span>
-          </a>
-
-          <button
-            className="mobile-menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation"
-          >
-            ☰
-          </button>
-
-          <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-            <a className="active" href="#">Home <span>⌄</span></a>
-            <a href="#about">About</a>
-            <div className="nav-dropdown">
-              <a href="#tools">Image Tools <span>⌄</span></a>
-              <div className="dropdown-menu">
-                <a href={toolRoutes["Convert PNG to JPG"]}>⇄　PNG to JPG</a>
-                <a href={toolRoutes["JPG to PNG"]}>⇄　JPG to PNG</a>
-                <a href={toolRoutes["Image Compressor"]}>⇩　Image Compressor</a>
-                <a href={toolRoutes["Image Resizer"]}>↗　Image Resizer</a>
-                <a href={toolRoutes["Background Remover"]}>♙　Background Remover</a>
-              </div>
-            </div>
-            <a href="#contact">Contact</a>
-          </nav>
-
-          <div className="nav-actions">
-            <button className="search-button" aria-label="Search">⌕</button>
-            <a href="#tools" className="start-button">Start Free</a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* HERO */}
       <section className="hero-section">
@@ -173,7 +126,7 @@ export default function Home() {
               <span className="hero-tag">{slides[activeSlide].tag}</span>
               <h1>{slides[activeSlide].title}</h1>
               <p>{slides[activeSlide].description}</p>
-              <a href="#tools" className="hero-button">
+              <a href="/tools" className="hero-button">
                 {slides[activeSlide].button} <span>→</span>
               </a>
             </div>
@@ -335,7 +288,7 @@ export default function Home() {
             <h2>What Can You Do with Imgexa?</h2>
           </div>
           <div className="popular-tags">
-            {searches.map((item) => <a href="#tools" key={item}>{item}</a>)}
+            {searches.map((item) => <a href="/tools" key={item}>{item}</a>)}
           </div>
         </div>
       </section>
@@ -458,7 +411,7 @@ export default function Home() {
               everyday image tasks easier. Explore the available tools and choose
               the one that matches your project.
             </p>
-            <a href="#tools" className="hero-button">
+            <a href="/tools" className="hero-button">
               Explore Image Tools
             </a>
           </div>
@@ -490,65 +443,13 @@ export default function Home() {
       <section className="container cta-section">
         <h2>Ready to Convert PNG to JPG Online?</h2>
         <p>Join thousands of creators who use Imgexa every day. It is free and takes seconds.</p>
-        <a href="#tools" className="hero-button">Get Started Free</a>
+        <a href="/tools" className="hero-button">Get Started Free</a>
       </section>
 
       {/* FOOTER */}
-      <footer className="site-footer" id="contact">
-        <div className="container footer-grid">
-          <div className="footer-about">
-            <a href="#" className="brand footer-brand">
-              <span className="brand-mark">
-                <span className="brand-pill" />
-                <i className="dot dot-one" />
-                <i className="dot dot-two" />
-                <i className="dot dot-three" />
-                <i className="dot dot-four" />
-              </span>
-              <span className="brand-name">img<em>exa</em></span>
-            </a>
-            <p>Free online image tools to compress, resize, convert and edit images in seconds. Built for creators, businesses and everyone who works with images.</p>
-            <div className="social-links">
-              <a href="https://www.facebook.com/" aria-label="Facebook">f</a>
-              <a href="https://www.instagram.com/imgexa_offical" aria-label="Instagram">◎</a>
-              <a href="https://www.linkedin.com/" aria-label="LinkedIn">in</a>
-            </div>
-          </div>
+      <SiteFooter />
 
-          <div>
-            <h3>Company</h3>
-            <a href="#about">About Us</a>
-            <a href="#contact">Contact Us</a>
-            <a href="#">Home</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms Conditions</a>
-          </div>
-
-          <div>
-            <h3>Tools</h3>
-            <a href={toolRoutes["Convert PNG to JPG"]}>Convert PNG to JPG</a>
-            <a href={toolRoutes["Image Compressor"]}>Image Compressor</a>
-            <a href={toolRoutes["Image Resizer"]}>Image Resizer</a>
-            <a href={toolRoutes["Background Remover"]}>Background Remover</a>
-            <a href={toolRoutes["JPG to PNG"]}>JPG to PNG</a>
-          </div>
-
-          <div>
-            <h3>Contact Info</h3>
-            <p className="contact-line">✉　imgexa8@gmail.com</p>
-            <p className="contact-line">◎　Instagram: imgexa_offical</p>
-            <p className="contact-line">f　 Facebook: Imgexa Offical</p>
-            <p className="contact-line">in　 LinkedIn: Imgexa_offical</p>
-            <form className="subscribe-form" onSubmit={(event) => event.preventDefault()}>
-              <input type="email" placeholder="Enter your email" aria-label="Your email" />
-              <button type="submit" aria-label="Subscribe">→</button>
-            </form>
-          </div>
-        </div>
-        <div className="container footer-bottom">© 2026 Imgexa. All rights reserved.</div>
-      </footer>
-
-      <a href="#" className="back-to-top" aria-label="Back to top">↑</a>
+      
     </main>
   );
 }

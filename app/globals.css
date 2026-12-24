@@ -1720,3 +1720,100 @@ h4::before,
   background: #f8f9ff;
   color: #17172b;
 }
+/* ===== INNER PAGES ===== */
+.page-hero { background: linear-gradient(135deg, #4F46E5, #4338CA); color: #fff; padding: 64px 0; text-align: center; }
+.page-hero h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.15; font-weight: 700; }
+.page-hero p { margin: 12px auto 0; max-width: 620px; }
+.page-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.page-card { border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px; background: #fff; color: #0F172A; min-width: 0; overflow-wrap: anywhere; }
+.page-card h2 { font-size: 24px; font-weight: 700; margin-bottom: 14px; }
+.page-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+.page-card p { margin-bottom: 10px; }
+.page-card a { color: #4F46E5; font-weight: 600; }
+.page-text { max-width: 780px; }
+.page-text h2 { font-size: 24px; font-weight: 700; margin: 28px 0 8px; }
+.page-text p { margin-bottom: 12px; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; align-items: start; }
+.contact-form { display: grid; gap: 14px; }
+.contact-form label { display: grid; gap: 6px; font-weight: 600; }
+.contact-form input, .contact-form textarea { width: 100%; border: 1px solid #CBD5E1; border-radius: 8px; padding: 12px; font: inherit; font-size: 16px; }
+.contact-form button { background: #4F46E5; color: #fff; border: 0; border-radius: 8px; padding: 14px; font-weight: 700; cursor: pointer; }
+@media (max-width: 900px) { .page-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .contact-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .page-cards { grid-template-columns: 1fr; } .page-hero { padding: 44px 0; } .footer-grid { grid-template-columns: 1fr; } }
+
+/* ===== POLISH ===== */
+body { font-family: var(--font-geist-sans), Inter, Arial, sans-serif; background: #fff; color: #0F172A; }
+h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.2; }
+.site-header { height: 80px; backdrop-filter: blur(12px); }
+.header-wave { display: none; }
+.nav-links { gap: 28px; }
+.nav-links>a, .nav-dropdown>a { font-size: 16px; padding: 24px 0; }
+.start-button, .hero-button { border-radius: 999px; }
+.start-button { border: 0; background: #4F46E5; color: #fff; padding: 12px 26px; }
+.tool-card, .page-card, .size-card, .seo-content-card, .faq-list details { border-radius: 18px !important; border: 1px solid #E5E7F5; box-shadow: 0 10px 30px rgba(79,70,229,.07); }
+.tools-grid:not(.feature-grid) .tool-card p, .tools-grid:not(.feature-grid) .tool-card a { font-size: 14px !important; }
+.quick-tool { background: #F8F9FF; padding: 56px 0 72px; text-align: center; min-height: 70vh; }
+.quick-tool h1 { font-size: clamp(30px, 6vw, 46px); font-weight: 700; }
+.quick-box { max-width: 640px; margin: 28px auto 0; background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 16px 40px rgba(79,70,229,.1); display: grid; gap: 16px; }
+.quick-drop { border: 2px dashed #A5B4FC; border-radius: 14px; padding: 36px 16px; cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+.quick-drop input { display: block; margin: 12px auto 0; max-width: 100%; }
+.quick-box img { max-width: 100%; max-height: 360px; margin: 0 auto; }
+.quick-actions { display: flex; gap: 12px; }
+.quick-actions button, .quick-download { flex: 1; background: #4F46E5; color: #fff; border: 0; border-radius: 999px; padding: 14px; font-weight: 700; cursor: pointer; }
+@media (max-width: 1000px) {
+  .nav-links { top: 80px; max-height: calc(100vh - 80px); overflow-y: auto; }
+}
+@media (max-width: 650px) {
+  .container { width: calc(100% - 32px); }
+  .site-header { height: 68px; }
+  .nav-links { top: 68px; max-height: calc(100vh - 68px); }
+  .brand-mark { zoom: .85; }
+  .brand-name { font-size: 26px; }
+  .section { padding-top: 52px !important; padding-bottom: 52px !important; }
+  .section-heading h2, .bulk-copy h2, .cta-section h2 { font-size: 27px !important; }
+  .hero-content { text-align: center; }
+  .hero-content h1 { font-size: 34px !important; }
+  .hero-button { display: inline-flex; justify-content: center; width: 100%; }
+  .slider-dots, .hero-stats { justify-content: center; }
+  .comparison-stage { height: 240px; }
+  .feature-grid, .sizes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; width: calc(100% - 32px); margin-inline: auto; }
+  .sizes-grid { width: 100%; }
+  .popular-tags { justify-content: center; }
+  .footer-grid { grid-template-columns: 1fr 1fr !important; }
+  .footer-grid>:first-child, .footer-grid>:last-child { grid-column: 1 / -1; }
+  .back-to-top { width: 40px; height: 40px; right: 14px; bottom: 16px; }
+}
+@media (max-width: 650px) { .hero-button { box-sizing: border-box; max-width: 100%; } }
+
+/* ===== SOFT PAGE BACKGROUNDS ===== */
+.page-hero { position: relative; overflow: hidden; background: radial-gradient(circle at 12% 20%, rgba(34,211,238,.45), transparent 32%), radial-gradient(circle at 88% 85%, rgba(236,72,153,.38), transparent 36%), linear-gradient(135deg, #4F46E5, #6D28D9); }
+.page-hero::before, .page-hero::after { content: ""; position: absolute; border-radius: 50%; border: 28px solid rgba(255,255,255,.09); pointer-events: none; }
+.page-hero::before { width: 220px; height: 220px; left: -70px; bottom: -90px; }
+.page-hero::after { width: 160px; height: 160px; right: -40px; top: -60px; }
+.page-hero ~ .section:not(.cta-section), .quick-tool {
+  background-color: #F8F9FF;
+  background-image: radial-gradient(circle at 0% 10%, rgba(165,180,252,.35), transparent 30%), radial-gradient(circle at 100% 60%, rgba(251,207,232,.45), transparent 32%), radial-gradient(circle at 20% 100%, rgba(165,243,252,.4), transparent 30%), radial-gradient(rgba(79,70,229,.12) 1px, transparent 1.5px);
+  background-size: auto, auto, auto, 24px 24px;
+}
+.contact-form input, .contact-form textarea { box-sizing: border-box; min-width: 0; }
+
+/* ===== TOOL STUDIO ===== */
+.quick-tool, main[class*="workspace"] { background-color: #F8F7FF !important; background-image: radial-gradient(circle at 0% 0%, rgba(165,180,252,.55), transparent 34%), radial-gradient(circle at 100% 30%, rgba(251,207,232,.65), transparent 34%), radial-gradient(circle at 15% 100%, rgba(165,243,252,.55), transparent 34%), radial-gradient(rgba(79,70,229,.14) 1px, transparent 1.5px) !important; background-size: auto, auto, auto, 22px 22px !important; }
+.studio-drop { display: grid; gap: 6px; max-width: 720px; margin: 24px auto; padding: 30px 16px; border: 2px dashed #818CF8; border-radius: 22px; background: rgba(255,255,255,.75); cursor: pointer; }
+.studio-drop strong { font-size: 20px; color: #4F46E5; }
+.studio-drop input { justify-self: center; max-width: 100%; }
+.studio { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 20px; text-align: left; align-items: start; }
+.studio-card { background: rgba(255,255,255,.92); border: 1px solid #E5E7F5; border-radius: 22px; padding: 20px; box-shadow: 0 18px 44px rgba(79,70,229,.12); min-width: 0; text-align: center; }
+.studio-preview { max-width: 100%; max-height: 440px; margin: 0 auto; border-radius: 12px; }
+.studio-panel { display: grid; gap: 14px; text-align: left; }
+.studio-panel label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+.studio-panel input:not([type=range]):not([type=color]), .studio-panel select { box-sizing: border-box; width: 100%; min-width: 0; border: 1px solid #CBD5E1; border-radius: 10px; padding: 10px; font-size: 16px; background: #fff; }
+.studio-panel input[type=range] { width: 100%; accent-color: #4F46E5; }
+.studio-panel details label { margin-top: 10px; }
+.studio .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.studio .row>label { flex: 1 1 100px; }
+.chip { border: 1px solid #C7D2FE; background: #EEF2FF; color: #3730A3; border-radius: 999px; padding: 9px 16px; font-weight: 600; cursor: pointer; }
+.main-btn { background: linear-gradient(135deg,#4F46E5,#9333EA); color: #fff; border: 0; border-radius: 999px; padding: 14px; font-weight: 700; cursor: pointer; }
+.thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; }
+.thumbs img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; }
+@media (max-width: 800px) { .studio { grid-template-columns: minmax(0,1fr); } }
