@@ -1817,3 +1817,10 @@ h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.2; }
 .thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; }
 .thumbs img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; }
 @media (max-width: 800px) { .studio { grid-template-columns: minmax(0,1fr); } }
+
+.studio-empty { min-height: 240px; display: grid; place-items: center; border: 2px dashed #C7D2FE; border-radius: 16px; background: linear-gradient(135deg,#EEF2FF,#FDF2F8); color: #4F46E5; font-weight: 600; padding: 16px; }
+.main-btn:disabled { opacity: .5; cursor: not-allowed; }
+.studio-alert { color: #B91C1C; font-weight: 600; overflow-wrap: anywhere; margin-bottom: 14px; }
+.thumb { position: relative; flex: none; border: 2px solid transparent; border-radius: 12px; }
+.thumb.on { border-color: #4F46E5; }
+.thumb-x { position: absolute; top: 0; right: 0; width: 22px; height: 22px; border: 0; border-radius: 50%; background: #0F172A; color: #fff; cursor: pointer; }

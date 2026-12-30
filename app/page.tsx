@@ -1,5 +1,7 @@
-
 "use client";
+
+import Link from "next/link";
+
 
 import { useEffect, useState } from "react";
 import SiteHeader from "../components/SiteHeader";
@@ -126,9 +128,9 @@ export default function Home() {
               <span className="hero-tag">{slides[activeSlide].tag}</span>
               <h1>{slides[activeSlide].title}</h1>
               <p>{slides[activeSlide].description}</p>
-              <a href="/tools" className="hero-button">
+              <Link href="/tools" className="hero-button">
                 {slides[activeSlide].button} <span>→</span>
-              </a>
+              </Link>
             </div>
 
             <div className="slider-dots">
@@ -198,9 +200,9 @@ export default function Home() {
                 <div className="tool-icon">{icon}</div>
                 <h3>{title}</h3>
                 <p>{description}</p>
-                <a href={toolRoutes[title] ?? "#tools"}>
+                <Link href={toolRoutes[title] ?? "#tools"}>
                   Try tool <span>→</span>
-                </a>
+                </Link>
               </article>
             ))}
           </div>
@@ -288,7 +290,7 @@ export default function Home() {
             <h2>What Can You Do with Imgexa?</h2>
           </div>
           <div className="popular-tags">
-            {searches.map((item) => <a href="/tools" key={item}>{item}</a>)}
+            {searches.map((item) => <Link href="/tools" key={item}>{item}</Link>)}
           </div>
         </div>
       </section>
@@ -411,9 +413,9 @@ export default function Home() {
               everyday image tasks easier. Explore the available tools and choose
               the one that matches your project.
             </p>
-            <a href="/tools" className="hero-button">
+            <Link href="/tools" className="hero-button">
               Explore Image Tools
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -443,7 +445,7 @@ export default function Home() {
       <section className="container cta-section">
         <h2>Ready to Convert PNG to JPG Online?</h2>
         <p>Join thousands of creators who use Imgexa every day. It is free and takes seconds.</p>
-        <a href="/tools" className="hero-button">Get Started Free</a>
+        <Link href="/tools" className="hero-button">Get Started Free</Link>
       </section>
 
       {/* FOOTER */}

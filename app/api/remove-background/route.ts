@@ -6,7 +6,7 @@ export async function POST(request: Request) {
 
     if (!apiKey) {
       return Response.json(
-        { error: "API key is missing. Please configure it." },
+        { error: "Background Remover is temporarily unavailable. Please try again later." },
         { status: 503 }
       );
     }
